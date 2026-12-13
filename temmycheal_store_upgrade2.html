@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>TEMMYCHEAL | Tech & Accessories</title>
+<style>
+:root{--bg:#07111f;--panel:#0e1d30;--panel2:#12263d;--line:#203b57;--cyan:#22e6f2;--blue:#168cff;--text:#f4f8fc;--muted:#a7b8ca;--green:#36d399;--danger:#ff6b7a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#07111fee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 18px #22e6f277;white-space:nowrap}.brand small{display:block;color:#d7e4f1;font-size:9px;letter-spacing:3px;margin-top:4px;text-shadow:none}
+.navlinks{display:flex;align-items:center;gap:20px}.navlinks a,.navlinks button{color:#d7e4f1;text-decoration:none;background:none;border:0;font-size:14px}.navlinks a:hover,.navlinks button:hover{color:var(--cyan)}
+.pill{border:1px solid var(--cyan)!important;border-radius:30px;padding:10px 16px!important;color:var(--cyan)!important;box-shadow:0 0 12px #22e6f233}
+.hero{padding:76px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;min-height:490px}.tag{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:18px 0}.hero h1 span{color:var(--cyan);text-shadow:0 0 25px #22e6f255}.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:580px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid var(--cyan);border-radius:30px;padding:13px 21px;font-weight:800;background:transparent;color:var(--cyan);transition:.2s}.btn.primary{background:var(--cyan);color:#06111d;box-shadow:0 0 18px #22e6f266}.btn:hover{transform:translateY(-2px);box-shadow:0 0 24px #22e6f288}.btn.dark{border-color:var(--line);color:var(--text)}.btn.danger{border-color:var(--danger);color:var(--danger)}.hero-art{min-height:340px;border:1px solid #1d4962;border-radius:28px;background:radial-gradient(circle at 50% 45%,#14617b 0,#102c46 35%,#0a1728 72%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 20px 70px #0008}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #22e6f244;border-radius:50%;width:280px;height:280px}.hero-art:after{width:360px;height:360px}.hero-device{font-size:130px;filter:drop-shadow(0 15px 22px #0009);z-index:1}.hero-label{position:absolute;bottom:24px;z-index:2;color:#d7faff;letter-spacing:4px;font-size:12px}
+.section{padding:42px 0 65px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section h2{font-size:32px;margin:9px 0}.section-head p{color:var(--muted);margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.toolbar input,.toolbar select,.form input,.form select,.form textarea{background:#091727;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;outline:none}.toolbar input{flex:1;min-width:190px}.toolbar select{min-width:150px}.toolbar input:focus,.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--cyan);box-shadow:0 0 12px #22e6f233}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#278da3;box-shadow:0 15px 35px #0004}.product-img{height:175px;background:linear-gradient(145deg,#183c59,#0b1929);display:grid;place-items:center;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover}.product-img .emoji{font-size:66px}.card-body{padding:16px}.category{font-size:10px;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}.card h3{margin:8px 0;font-size:17px}.desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:39px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}.price{font-weight:900;color:var(--cyan)}.add{background:var(--cyan);border:0;border-radius:20px;padding:9px 13px;font-weight:800;color:#06111d}.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:16px}.feature b{display:block;margin:9px 0}.feature p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#000a;z-index:50;display:none;justify-content:flex-end}.overlay.show{display:flex}.drawer{width:min(440px,100%);height:100%;background:#0b1929;border-left:1px solid var(--line);padding:25px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:27px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-item small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;gap:8px;align-items:center}.qty button{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:7px;padding:4px 9px}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding:22px 0}
+.modal{position:fixed;inset:0;background:#000b;z-index:60;display:none;place-items:center;padding:18px}.modal.show{display:grid}.box{width:min(430px,100%);background:var(--panel);border:1px solid #23617b;border-radius:20px;padding:28px;box-shadow:0 0 35px #22e6f222;max-height:90vh;overflow:auto}.box h2{margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.form{display:grid;gap:12px;margin-top:18px}.form label{font-size:12px;color:#c7d6e5}.form input,.form select,.form textarea{width:100%;margin-top:6px}.form textarea{min-height:75px;resize:vertical}.form button{width:100%}.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:15px}.text-btn{border:0;background:none;color:var(--cyan);font-weight:bold}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12334a;border:1px solid var(--cyan);padding:12px 18px;border-radius:30px;z-index:100;display:none;box-shadow:0 0 20px #22e6f244}
+.admin-panel{display:none;padding:30px 0 65px}.admin-panel.show{display:block}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;color:var(--cyan);font-size:25px;margin-top:8px}.admin-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}.admin-table th,.admin-table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--cyan)}.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:260px}.features{grid-template-columns:1fr}.navlinks{gap:11px}.navlinks a{display:none}}
+@media(max-width:520px){.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.brand{font-size:18px}.navlinks{gap:8px}.navlinks button{font-size:12px}.hero{padding:48px 0}.hero p{font-size:15px}.grid{grid-template-columns:1fr 1fr;gap:10px}.product-img{height:125px}.card-body{padding:12px}.card h3{font-size:14px}.desc{font-size:12px}.add{font-size:11px;padding:8px}.section-head{display:block}.admin-grid{grid-template-columns:1fr}.admin-table{font-size:11px}.admin-table th,.admin-table td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand" onclick="scrollTo({top:0,behavior:'smooth'})">TEMMYCHEAL<small>GLOBAL CONCEPT</small></div>
+  <nav class="navlinks">
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <button onclick="openAccount()" id="accountBtn">Log in</button>
+    <button class="pill" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+    <button id="adminNav" class="hidden" onclick="showAdmin()">Admin</button>
+  </nav>
+</div></header>
+
+<main id="storefront">
+<section class="wrap hero" id="home">
+  <div><div class="tag">SMART TECH. EVERYDAY VALUE.</div>
+    <h1>Upgrade your<br><span>everyday tech.</span></h1>
+    <p>Shop phone accessories and useful tech essentials at TEMMYCHEAL GLOBAL CONCEPT. Find your next favourite gadget with a simple, convenient shopping experience.</p>
+    <div class="actions"><button class="btn primary" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">SHOP PRODUCTS</button><button class="btn" onclick="openAccount()">CREATE ACCOUNT</button></div>
+  </div>
+  <div class="hero-art"><div class="hero-device">🎧</div><div class="hero-label">ACCESSORIES • DEVICES • MORE</div></div>
+</section>
+
+<section class="wrap section" id="shop">
+  <div class="section-head"><div><div class="tag">OUR COLLECTION</div><h2>Featured <span class="accent">products</span></h2><p>Browse the essentials for your devices.</p></div></div>
+  <div class="toolbar"><input id="search" placeholder="Search products..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Audio</option><option>Charging</option><option>Protection</option><option>Wearables</option><option>Accessories</option></select><select id="sort" onchange="renderProducts()"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="wrap section" id="about"><div class="tag">WHY TEMMYCHEAL</div><h2>Shopping made <span class="accent">simple.</span></h2>
+  <div class="features">
+    <div class="feature"><div>📦</div><b>Useful tech essentials</b><p>Explore everyday accessories for phones and other devices.</p></div>
+    <div class="feature"><div>💬</div><b>Easy ordering</b><p>Send your cart and order details directly to our WhatsApp business line.</p></div>
+    <div class="feature"><div>🤝</div><b>Customer-first service</b><p>Contact our team with questions about products and availability.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="contact">
+  <div class="tag">GET IN TOUCH</div>
+  <h2>Contact <span class="accent">TEMMYCHEAL</span></h2>
+  <p style="color:var(--muted);line-height:1.8;margin:10px 0 22px">
+    Need help choosing an accessory or placing an order? Contact our team.
+  </p>
+  <div class="feature" style="max-width:520px">
+    <b>Call or WhatsApp</b>
+    <p style="font-size:20px;color:var(--cyan);margin:10px 0 18px">09020194796</p>
+    <div class="actions" style="margin-top:0">
+      <a class="btn outline" href="tel:09020194796">CALL NOW</a>
+      <a class="btn primary" href="https://wa.me/2349020194796" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="wrap admin-panel" id="adminPanel">
+  <div class="section-head"><div><div class="tag">STORE MANAGEMENT</div><h2>Admin <span class="accent">dashboard</span></h2><p>Manage the products shown in your store on this browser.</p></div><button class="btn dark" onclick="hideAdmin()">Back to store</button></div>
+  <div class="admin-grid"><div class="stat">Products<strong id="statProducts">0</strong></div><div class="stat">Cart items<strong id="statCart">0</strong></div><div class="stat">Admin access<strong>Active</strong></div></div>
+  <div class="box" style="width:100%;max-width:none"><h2 id="productFormTitle">Add a product</h2><form class="form" id="productForm">
+    <input type="hidden" id="editId">
+    <label>Product name<input id="pName" required placeholder="e.g. Bluetooth Speaker"></label>
+    <label>Category<select id="pCategory"><option>Audio</option><option>Charging</option><option>Protection</option><option>Wearables</option><option>Accessories</option></select></label>
+    <label>Price in naira<input id="pPrice" type="number" min="1" required placeholder="15000"></label>
+    <label>Image URL (optional)<input id="pImage" type="url" placeholder="https://..."></label>
+    <label>Emoji fallback<input id="pEmoji" maxlength="4" placeholder="🎵"></label>
+    <label>Description<textarea id="pDesc" required placeholder="Short product description"></textarea></label>
+    <button class="btn primary" type="submit">SAVE PRODUCT</button>
+  </form></div>
+  <h3 style="margin-top:28px">Current products</h3><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Product</th><th>Price</th><th>Actions</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+</section>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+  <div class="drawer-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₦0</span></div>
+  <button class="btn primary" style="width:100%" onclick="checkoutWhatsApp()">ORDER ON WHATSAPP</button>
+  <p class="muted" style="margin-top:12px">Your order will be sent to WhatsApp for confirmation. Payment is arranged directly with the business.</p>
+</aside></div>
+
+<div class="modal" id="accountModal" onclick="if(event.target===this)closeAccount()"><div class="box">
+  <button class="close" style="float:right" onclick="closeAccount()">×</button><h2 id="accountTitle">Welcome back</h2><p class="muted" id="accountSub">Log in to your TEMMYCHEAL account.</p>
+  <form class="form" id="accountForm">
+    <label id="nameLabel" class="hidden">Full name<input id="customerName" autocomplete="name" placeholder="Your name"></label>
+    <label>Email address<input id="customerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="customerPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+    <button class="btn primary" id="accountSubmit" type="submit">LOG IN</button>
+  </form><p class="switch" id="accountSwitch">New here? <button class="text-btn" onclick="setAccountMode('signup')">Create an account</button></p><p class="muted" id="accountMsg" role="status"></p>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="wrap foot"><span>© 2026 TEMMYCHEAL GLOBAL CONCEPT.</span><span>Call/WhatsApp: <a style="color:var(--cyan);text-decoration:none" href="tel:09020194796">09020194796</a> • Quality tech essentials</span></div></footer>
+
+<script>
+// SETUP: Replace this with your business WhatsApp number, including country code, digits only.
+// Example Nigeria: 2348012345678 (do not include + or spaces).
+const WHATSAPP_NUMBER = "2349020194796";
+// Change this demo admin password before using the dashboard.
+const ADMIN_PASSWORD = "ChangeMe123!";
+
+const starterProducts=[
+{id:1,name:"Wireless Earbuds",category:"Audio",price:18500,desc:"Enjoy clear sound for music, calls and everyday listening.",emoji:"🎧"},
+{id:2,name:"Fast Charging Adapter",category:"Charging",price:9500,desc:"A compact charging companion for compatible devices.",emoji:"🔌"},
+{id:3,name:"USB-C Cable",category:"Charging",price:4000,desc:"A durable everyday cable for charging and syncing.",emoji:"🔗"},
+{id:4,name:"Power Bank",category:"Charging",price:22000,desc:"Portable power to keep your devices going.",emoji:"🔋"},
+{id:5,name:"Smart Watch",category:"Wearables",price:28000,desc:"A stylish wearable for your everyday routine.",emoji:"⌚"},
+{id:6,name:"Protective Phone Case",category:"Protection",price:5500,desc:"Give your phone an extra layer of everyday protection.",emoji:"📱"},
+{id:7,name:"Bluetooth Speaker",category:"Audio",price:24000,desc:"Bring your favourite playlists along with you.",emoji:"🔊"},
+{id:8,name:"Phone Stand",category:"Accessories",price:6500,desc:"A handy stand for video calls and hands-free viewing.",emoji:"📲"}
+];
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let products=load("temmyProducts",starterProducts),cart=load("temmyCart",{}),accountMode="login",currentUser=load("temmyCurrentUser",null);
+const money=n=>"₦"+Number(n).toLocaleString("en-NG");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){localStorage.setItem("temmyProducts",JSON.stringify(products));localStorage.setItem("temmyCart",JSON.stringify(cart))}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2400)}
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value,sort=document.getElementById("sort").value;
+ let list=products.filter(p=>(cat==="All"||p.category===cat)&&(p.name+" "+p.desc).toLowerCase().includes(q));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-img">${p.image?`<img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.remove();this.parentElement.innerHTML='<span class=emoji>${safe(p.emoji||"📦")}</span>'">`:`<span class="emoji">${safe(p.emoji||"📦")}</span>`}</div><div class="card-body"><div class="category">${safe(p.category)}</div><h3>${safe(p.name)}</h3><div class="desc">${safe(p.desc)}</div><div class="card-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">ADD +</button></div></div></article>`).join(""):`<div class="empty">No products match your search.</div>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;persist();updateCartCount();toast("Added to your cart")}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function renderCart(){
+ let entries=Object.entries(cart).filter(([id,qty])=>qty>0&&products.some(p=>p.id==id)),total=0;
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);total+=p.price*qty;return `<div class="cart-item"><div><b>${safe(p.name)}</b><small>${money(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${qty}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):`<p class="muted" style="padding:25px 0">Your cart is empty. Add a product to get started.</p>`;
+ document.getElementById("cartTotal").textContent=money(total);updateCartCount();
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];persist();renderCart()}
+function checkoutWhatsApp(){
+ let entries=Object.entries(cart).filter(([id,qty])=>qty>0&&products.some(p=>p.id==id));
+ if(!entries.length){toast("Your cart is empty");return}
+ if(!WHATSAPP_NUMBER){toast("WhatsApp ordering is not configured yet.");return}
+ let total=0,lines=entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);total+=p.price*qty;return `${p.name} x ${qty} — ${money(p.price*qty)}`});
+ let msg=`Hello TEMMYCHEAL, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\nPlease confirm availability and delivery details.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function openAccount(){setAccountMode("login");document.getElementById("accountModal").classList.add("show")}
+function closeAccount(){document.getElementById("accountModal").classList.remove("show")}
+function setAccountMode(mode){
+ accountMode=mode;document.getElementById("accountTitle").textContent=mode==="login"?"Welcome back":"Create your account";
+ document.getElementById("accountSub").textContent=mode==="login"?"Log in to your TEMMYCHEAL account.":"Sign up to make shopping easier.";
+ document.getElementById("nameLabel").classList.toggle("hidden",mode==="login");
+ document.getElementById("customerName").required=mode==="signup";
+ document.getElementById("accountSubmit").textContent=mode==="login"?"LOG IN":"CREATE ACCOUNT";
+ document.getElementById("accountSwitch").innerHTML=mode==="login"?`New here? <button class="text-btn" onclick="setAccountMode('signup')">Create an account</button>`:`Already registered? <button class="text-btn" onclick="setAccountMode('login')">Log in</button>`;
+ document.getElementById("accountMsg").textContent="";
+}
+document.getElementById("accountForm").addEventListener("submit",e=>{
+ e.preventDefault();let email=document.getElementById("customerEmail").value.trim().toLowerCase(),password=document.getElementById("customerPassword").value,users=load("temmyCustomers",[]);
+ if(accountMode==="signup"){
+  let name=document.getElementById("customerName").value.trim();if(!name)return;
+  if(users.some(u=>u.email===email)){document.getElementById("accountMsg").textContent="That email already has an account. Please log in.";return}
+  users.push({name,email,password});localStorage.setItem("temmyCustomers",JSON.stringify(users));currentUser={name,email};localStorage.setItem("temmyCurrentUser",JSON.stringify(currentUser));finishLogin();
+ }else{let u=users.find(u=>u.email===email&&u.password===password);if(!u){document.getElementById("accountMsg").textContent="Email or password is incorrect. If this is your first visit, create an account.";return}currentUser={name:u.name,email:u.email};localStorage.setItem("temmyCurrentUser",JSON.stringify(currentUser));finishLogin()}
+});
+function finishLogin(){closeAccount();updateAccountButton();toast("Welcome to TEMMYCHEAL")}
+function updateAccountButton(){document.getElementById("accountBtn").textContent=currentUser?"Hi, "+currentUser.name.split(" ")[0]:"Log in";document.getElementById("adminNav").classList.toggle("hidden",!load("temmyIsAdmin",false))}
+document.getElementById("accountBtn").addEventListener("contextmenu",e=>{e.preventDefault();if(currentUser&&confirm("Log out of this demo account?")){currentUser=null;localStorage.removeItem("temmyCurrentUser");updateAccountButton();toast("You have logged out")}});
+
+function showAdmin(){
+ let pass=prompt("Enter the store admin password:");
+ if(pass!==ADMIN_PASSWORD){toast("Incorrect admin password");return}
+ document.getElementById("storefront").classList.add("hidden");document.getElementById("adminPanel").classList.add("show");renderAdmin();
+}
+function hideAdmin(){document.getElementById("adminPanel").classList.remove("show");document.getElementById("storefront").classList.remove("hidden");renderProducts()}
+function renderAdmin(){
+ document.getElementById("statProducts").textContent=products.length;document.getElementById("statCart").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById("adminRows").innerHTML=products.map(p=>`<tr><td>${safe(p.name)}</td><td>${money(p.price)}</td><td><button class="text-btn" onclick="editProduct(${p.id})">Edit</button> <button class="text-btn" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join("");
+}
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();let id=Number(document.getElementById("editId").value),item={id:id||Date.now(),name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),image:document.getElementById("pImage").value.trim(),emoji:document.getElementById("pEmoji").value.trim()||"📦",desc:document.getElementById("pDesc").value.trim()};
+ if(id)products=products.map(p=>p.id===id?item:p);else products.push(item);
+ persist();e.target.reset();document.getElementById("editId").value="";document.getElementById("productFormTitle").textContent="Add a product";renderAdmin();toast("Product saved");
+});
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pImage").value=p.image||"";document.getElementById("pEmoji").value=p.emoji||"";document.getElementById("pDesc").value=p.desc;document.getElementById("productFormTitle").textContent="Edit product";scrollTo({top:document.getElementById("adminPanel").offsetTop,behavior:"smooth"})}
+function deleteProduct(id){if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);delete cart[id];persist();renderAdmin();toast("Product deleted")}
+renderProducts();updateCartCount();updateAccountButton();
+</script>
+</body>
+</html>
